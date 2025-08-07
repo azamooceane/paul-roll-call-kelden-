@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Connexion</title>
+</head>
+<body>
+<style>
+body{font-family:Arial, sans-serif;
+background:linear-gradient(135deg, #ffffff);
+justify-content: center;
+align-items: center;
+height: 100vh;
+display: flex;
+}
+
+.container{
+width: 75%;
+height: 75%;
+text-align: center;
+justify-content: center;
+max-width:400px;
+padding: 40px;
+border-radius: 10px;
+background-color:white;
+
+border: 3px solid rgb(102, 102, 187);
+}
+h1{
+margin-bottom: 20px;
+color: rgb(102, 102, 187);
+font-size: 24px;
+}
+.input type{
+margin-bottom: 20px;
+    text-align: left;
+    justify-content: center;
+}
+.input type label{
+    font-size: 14px;
+    color: black;
+    display: block;
+    margin-bottom: 5px;
+}
+.input-group label{
+    display: block;
+    font-size: 18px;
+    color:black;
+    margin-bottom:14px;
+    justify-content:left;
+    text-align:left;
+
+
+}
+.input-group input{
+    padding: 5px;
+    font-size: 30px;
+    border: 1px solid black;
+    border-radius: 2px;
+    outline: none;
+}
+
+.footer{
+    color: black;
+    text-decoration: none;
+    justify-content: space-between;
+    margin-top:20px;
+}
+.submit{
+    background-color: rgb(99, 156, 241);
+    padding: 12px;
+
+    border-radius: 4px;
+    width: 100px;
+    font-size:  12px;
+    cursor: pointer;
+    margin-top: 20px;
+}
+.submit:hover{
+    opacity:0.7;
+}
+
+</style>
+<div class="container">
+<h1>Connexion</h1>
+<form method="post">
+{% csrf_token %}
+<div class="input-group">
+<label for="username">Nom d'utilisateur : </label>
+<input type="text" id="username" name="username" style="font-size:30px;"placeholder= "Enter your name" required>
+</div>
+<div class="input-group">
+<br>
+<label for="password">Mot de passe :</label>
+<input type="password" id="password" name="password" placeholder="Enter your password"required>
+<br>
+</div>
+<button class="submit">Se connecter</button>
+<div class="footer">
+    <p>forgot your password? <a href="#">click here</a></p>
+</div>
+</form>
+{% if error %}
+<p style="color: red;">{{ error }}</p>
+{% endif %}
+<script>
+function changecolor(id){
+    document.body.style.backgroud=document.getElementById(id).innerHTML;
+}
+</script>
+</div>
+</body>
+</html>

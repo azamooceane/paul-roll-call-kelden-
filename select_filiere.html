@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <style>
+        body{
+            background:linear-gradient(135deg,#f0f0f0);
+            justify-content: center;
+            align-items: center;
+            display: flex;
+            height: 100vh;
+        }
+        id{
+            color:rgb(177, 245, 245);
+        }
+         h1{
+            margin-bottom: 20px;
+            color: rgb(102, 102, 187);;
+            font-size: 30px;
+        }  
+        .container{
+            width: 100%;
+            height: 80%;
+            text-align: center;
+            justify-content: center;
+            max-width: 400px;
+            padding: 40px;
+            border-radius: 8px;
+            background-color:white;
+            border:3px solid rgb(102, 102, 187);
+        }
+.submit{
+    margin-top:20px;
+    background-color: green;
+    color:white;
+    padding:10px;
+    border-radius:5px;
+}
+.submit:hover{
+    opacity:0.7;
+}
+    </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sélection de la filière</title>
+</head>
+<body>
+    <div class="container">
+    <h1>Sélection de la filière</h1>
+    <form method="post">
+        {% csrf_token %}
+        <label for="filiere">Filière :</label>
+        <select id="filiere" name="filiere">
+            {% for filiere in filieres %}
+                <option value="{{ filiere.id }}">{{ filiere.nom }}</option>
+            {% endfor %}
+        </select>
+        <button class="submit">Afficher les étudiants</button>
+    </form>
+    </div>
+</body>
+</html>

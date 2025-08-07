@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Rapport Mensuel</title>
+</head>
+<body>
+    <style>
+        body{ 
+            background:linear-gradient(135deg,#fff);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            height: 100vh;
+            color:black;
+        }
+        tr.present{
+                background-color: black;
+            }
+            tr.absent{
+                background-color: black;
+            }
+        h1{
+            font-size: 3rem;
+            color: rgb(102, 102, 187);;
+            margin-bottom: 30px;
+            font-weight: 600;
+            letter-spacing: 2px;
+        } 
+        .container{
+        width: 80%;
+        height:80%;
+        max-width:600px;
+            text-align: center;
+            justify-content: center;
+            margin-top: 20px;
+            background:white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            border:3px solid rgb(102, 102, 187);
+        } 
+         table{ 
+            width: 100%;
+            margin-top: 20px;
+            border-collapse: collapse;
+            overflow: hidden;
+            }
+            th,td{
+                padding: 12px;
+                text-align: left;
+                border-bottom: 1px solid black;
+            }
+            tr.present{
+                background-color: white;
+            }
+                td{ 
+                font-size: 1rem;
+            }
+            th{
+                background-color: rgb(102, 102, 187);
+                color: white;
+                text-transform: uppercase;
+            }
+
+
+    </style> 
+    <div class="container">
+    <h1>Rapport Mensuel</h1>
+    {% for filiere in report %}
+        <h2 style="color:green">Filière : {{ filiere.filiere.nom }}</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Étudiant</th>
+                    <th>Présences</th>
+                    <th>Absences</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for data in filiere.data %}
+                <tr>
+                    <td>{{ data.etudiant.nom }}</td>
+                    <td>{{ data.total_presences }}</td>
+                    <td>{{ data.total_absences }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endfor %}
+    </div>
+</body>
+</html>

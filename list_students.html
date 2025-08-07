@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Liste des étudiants</title>
+</head>
+<body>
+    <style>
+        body{
+            background:linear-gradient(135deg,#fff);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            height: 100vh;
+            color:#fff;
+        }
+        .container{
+            width: 60%;
+            height:80%;
+            margin-top: 20px;
+            background-color:white;
+            padding: 30px;
+            border-radius: 15px;
+            border:3px solid rgb(102, 102, 187);
+      
+        }
+        .h1{
+            text-align: center;
+            margin-bottom: 20px;
+            color: rgb(102, 102, 187);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+        }
+            table{ 
+            width: 100%;
+            margin-top: 20px;
+            border-collapse: collapse;
+            overflow: hidden;
+            }
+            th,td{
+                padding: 12px;
+                text-align: left;
+                border-bottom: 1px solid #ddd;
+            }
+            tr.present{
+                background-color: #d4edda;
+            }
+            tr.absent{
+                background-color: #f8d7da;
+            }
+           td{ 
+                font-size: 1rem;
+            }
+            th{
+                background-color: rgb(102, 102, 187);
+                color: #fff;
+                text-transform: uppercase;
+            }
+            .submit{
+                justify-content: center;
+                padding: 12px;
+                cursor:pointer;
+                width:20%;
+            }
+            
+    </style>
+    <div class="container">
+    <h1 style="color:blue;">Liste des étudiants de la filière : {{ filiere.nom }}</h1>
+    <form method="post" action="{% url 'save_attendance' filiere.id %}">
+        {% csrf_token %}
+        <h1 style="color:green">Présence pour la filière {{ filiere.nom }}</h1>
+        <table>
+            <thead>
+                <tr>
+                    <th>Nom de l'étudiant</th>
+                    <th>Présent</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for student in students %}
+                <tr>
+                    <td>{{ student.nom }}</td>
+                  <td>
+                        <input type="checkbox" name="present_{{ student.id }}">
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table> 
+        
+        <button class="submit">Enregistrer</button>
+        
+    </form>
+    <a href="{% url 'generate_monthly_report' filiere.id %}" class="btn-primary">Télécharger le Rapport Mensuel</a>
+<script>
+    button.addEventlistener('click',function (){
+</script>
+    </div>
+</body>
+</html>
